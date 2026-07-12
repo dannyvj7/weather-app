@@ -5,8 +5,7 @@ const cityInput = document.getElementById("city");
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
-
-  const city = cityInput.value;
+  const city = cityInput.value.trim();
   getWeather(city);
   cityInput.value = "";
 });
@@ -21,26 +20,23 @@ async function getWeather(city) {
     if (!response.ok) {
       throw new Error("City not found");
     }
-
     const data = await response.json();
-    console.log(data);
-
+    const cityName = data.name;
     const temp = data.main.temp;
     const description = data.weather[0].description;
     const iconCode = data.weather[0].icon;
-    const cityName = data.name;
 
+    document.getElementById("temp").textContent = `${temp}°C`;
     document.getElementById("city-name").textContent = cityName;
-    document.getElementById("temp").textContent = `${Math.round(temp)}°C`;
-    document.getElementById("desc").textContent = description;
     document.getElementById(
       "icon"
     ).src = `https://openweathermap.org/img/wn/${iconCode}@2x.png`;
+    document.getElementById("desc").textContent = description;
 
     errorMes.style.display = "none";
     results.style.display = "block";
   } catch (error) {
-    errorMes.textContent = "City not found. Try again.";
+    errorMes.textContent = "City not found. Try again";
     errorMes.style.display = "block";
     results.style.display = "none";
   }
